@@ -11,3 +11,5 @@
 # 0.5.0 — Özel üye dizini, kodla doğrulama ve bilgi sayfaları
 
 # 0.5.1 — RSS bağlantıları kaldırıldı
+
+# 0.5.2 — Üye dizini ve profiller giriş yapanlara açıldı
