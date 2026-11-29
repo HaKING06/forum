@@ -1,4 +1,10 @@
 'use strict';
+
+let installPrompt;
+window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    installPrompt = event;
+});
 document.addEventListener('DOMContentLoaded', () => {
     require(['hooks'], (hooks) => {
         $(window).on('action:composer.loaded', (_, { postContainer, composerData }) => {
@@ -13,6 +19,20 @@ document.addEventListener('DOMContentLoaded', () => {
             return payload;
         });
     });
+    const install = document.querySelector('[data-forum-install]');
+    if (install) {
+        const help = document.getElementById('forum-install-help');
+        install.addEventListener('click', async () => {
+            if (installPrompt) {
+                const prompt = installPrompt;
+                installPrompt = undefined;
+                await prompt.prompt();
+                return;
+            }
+            help.hidden = !help.hidden;
+            install.setAttribute('aria-expanded', String(!help.hidden));
+        });
+    }
     if (!localStorage.getItem('forum-cookie-notice')) {
         const panel = document.createElement('aside');
         panel.className = 'forum-cookie';
