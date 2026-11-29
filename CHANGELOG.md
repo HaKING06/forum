@@ -9,3 +9,5 @@
 # 0.4.0 — Orijinal logo, hesap ekranları ve marka e-postası
 
 # 0.5.0 — Özel üye dizini, kodla doğrulama ve bilgi sayfaları
+
+# 0.5.1 — RSS bağlantıları kaldırıldı
