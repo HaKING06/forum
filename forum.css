@@ -22,4 +22,4 @@
 .forum-install { display:flex; gap:.75rem; flex-wrap:wrap; align-items:center; margin:1.25rem 0; }
 .forum-install p { flex-basis:100%; margin:0; }
 
-@media (max-width: 991.98px) { .forum-install { margin-bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); } }
+@media (max-width: 991.98px) { .forum-install { padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); } }

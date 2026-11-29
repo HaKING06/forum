@@ -6,7 +6,8 @@ window.addEventListener('beforeinstallprompt', (event) => {
     installPrompt = event;
 });
 document.addEventListener('DOMContentLoaded', () => {
-    require(['hooks'], (hooks) => {
+    window.app?.require('hooks').then((hooks) => {
+        if (!hooks) return;
         $(window).on('action:composer.loaded', (_, { postContainer, composerData }) => {
             if (composerData.tid || composerData.pid || postContainer.find('.forum-choice').length) return;
             const label = $('<label class="forum-choice"><input type="checkbox" checked> Gemini bu konuyu Google Arama ile araştırıp yanıtlayabilir.</label>');
