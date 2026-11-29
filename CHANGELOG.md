@@ -5,3 +5,5 @@
 # 0.2.1 — Canlı forum bağlantıları ve uygulama kurulumu
 
 # 0.3.0 — Yeni ana sayfa, marka işareti ve tema seçici
+
+# 0.4.0 — Orijinal logo, hesap ekranları ve marka e-postası

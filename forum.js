@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!hooks) return;
         $(window).on('action:composer.loaded', (_, { postContainer, composerData }) => {
             if (composerData.tid || composerData.pid || postContainer.find('.forum-choice').length) return;
-            const label = $('<label class="forum-choice"><input type="checkbox" checked> Gemini bu konuyu Google Arama ile araştırıp yanıtlayabilir.</label>');
+            const label = $('<label class="forum-choice"><input type="checkbox" checked> HaKING AI bu konuyu araştırıp kaynaklı bir yanıt yazabilir.</label>');
             postContainer.find('textarea.write').first().before(label);
         });
         hooks.on('filter:composer.submit', (payload) => {
