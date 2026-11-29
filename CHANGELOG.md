@@ -7,3 +7,5 @@
 # 0.3.0 — Yeni ana sayfa, marka işareti ve tema seçici
 
 # 0.4.0 — Orijinal logo, hesap ekranları ve marka e-postası
+
+# 0.5.0 — Özel üye dizini, kodla doğrulama ve bilgi sayfaları
