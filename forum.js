@@ -20,6 +20,22 @@ document.addEventListener('DOMContentLoaded', () => {
             return payload;
         });
     });
+    const scheme = window.matchMedia('(prefers-color-scheme: dark)');
+    const theme = document.getElementById('forum-theme');
+    const applyTheme = () => {
+        const preference = theme.value;
+        document.documentElement.dataset.bsTheme = preference === 'system' ? (scheme.matches ? 'dark' : 'light') : preference;
+    };
+    if (theme) {
+        theme.value = localStorage.getItem('haking-theme') || 'system';
+        applyTheme();
+        scheme.addEventListener('change', applyTheme);
+        theme.addEventListener('change', () => {
+            localStorage.setItem('haking-theme', theme.value);
+            applyTheme();
+        });
+    }
+
     const install = document.querySelector('[data-forum-install]');
     if (install) {
         const help = document.getElementById('forum-install-help');

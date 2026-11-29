@@ -3,3 +3,5 @@
 # 0.2.0 — Northflank dağıtımı, Gemini entegrasyonu ve e-posta saklama
 
 # 0.2.1 — Canlı forum bağlantıları ve uygulama kurulumu
+
+# 0.3.0 — Yeni ana sayfa, marka işareti ve tema seçici
