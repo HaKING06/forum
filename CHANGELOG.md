@@ -15,3 +15,5 @@
 # 0.5.2 — Üye dizini ve profiller giriş yapanlara açıldı
 
 # 0.6.0 — Takip akışı, oyun kategorileri ve beğeniyle açılan bağlantılar
+
+# 0.6.1 — IndexNow doğrulaması ve yeni haberler
