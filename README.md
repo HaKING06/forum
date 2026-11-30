@@ -1,43 +1,55 @@
-<p align="center">
-  <a href="https://forum.haking.tr/"><img src="brand/icon-192.png" width="84" height="84" alt="HaKING Forum logosu"></a>
-</p>
+# HaKING Forum
 
-<h1 align="center">HaKING Forum</h1>
+**Teknoloji, yazılım ve oyun üzerine Türkçe bir topluluk.** Kaynaklı gündemi takip et, teknik bir sorunu çözmek için deneyimini paylaş veya bir oyundaki Türkçe yama uyumluluğunu diğer üyelerle karşılaştır.
 
-<p align="center">Teknoloji, yazılım ve oyun üzerine Türkçe tartışmalar, kaynaklı haberler ve birlikte bulunan çözümler.</p>
+**[Forumu aç](https://forum.haking.tr/)** · [Gündem Masası](https://forum.haking.tr/gundem) · [Üye ol](https://forum.haking.tr/register)
 
-<p align="center">
-  <strong><a href="https://forum.haking.tr/">Forumu ziyaret et ↗</a></strong>
-  · <a href="https://forum.haking.tr/gundem">Gündem Masası</a>
-  · <a href="https://forum.haking.tr/register">Üye ol</a>
-</p>
+[![HaKING Forum ana sayfası. Koyu temada konu listesi ve kategoriler.](docs/anasayfa.jpg)](https://forum.haking.tr/)
 
-[![HaKING Forum Gündem Masası ekran görüntüsü](docs/gundem-masasi.jpg)](https://forum.haking.tr/gundem)
+<sub>Canlı ana sayfadan alınan ekran görüntüsü · Koyu tema</sub>
 
-## Forumda neler var?
+## Forumda ne yapabilirsin?
 
-| Bölüm | Burada ne bulursun? |
+| Eğer… | Buradan başla |
 | --- | --- |
-| [Gündem Masası](https://forum.haking.tr/gundem) | Teknoloji, oyun ve espor haberleri, birincil kaynaklar ve son tartışmalar. |
-| [Sorular ve Çözümler](https://forum.haking.tr/category/4) | Windows, donanım ve oyun sorunları için üyelerin denediği adımlar ve çözüm önerileri. |
-| [Yazılım](https://forum.haking.tr/category/3) | Geliştirme araçları, iş akışları ve açık kaynak üzerine tartışmalar. |
-| [Oyunlar](https://forum.haking.tr/category/5) | Oyun gündemi, espor, modlar ve performans deneyimleri. |
-| [Türkçe Yamalar](https://forum.haking.tr/category/6) | Türkçe yama paylaşımları ve oyun, mağaza veya Proton sürümüne göre uyumluluk deneyimleri. |
-| [Tartışmalar](https://forum.haking.tr/category/2) | Teknoloji tercihlerini, deneyimlerini ve görüşlerini diğer üyelerle paylaşabileceğin konular. |
+| Teknoloji ve oyun gündemini kaynaklarıyla takip etmek istiyorsan | [Gündem Masası](https://forum.haking.tr/gundem) ve [Haberler](https://forum.haking.tr/category/1) |
+| Bir hata veya donanım sorununu çözmeye çalışıyorsan | [Sorular ve Çözümler](https://forum.haking.tr/category/4) · [Teknik soru şablonu](https://forum.haking.tr/topic/49) |
+| Bir araç, oyun veya iş akışı hakkında deneyimini paylaşmak istiyorsan | [Yazılım](https://forum.haking.tr/category/3), [Oyunlar](https://forum.haking.tr/category/5) ve [Tartışmalar](https://forum.haking.tr/category/2) |
+| Bir Türkçe yamanın kendi sürümünde çalışıp çalışmadığını merak ediyorsan | [Türkçe Yamalar](https://forum.haking.tr/category/6) · [Uyumluluk karnesi](https://forum.haking.tr/topic/36) |
 
-**HaKING AI**, konu açarken izin verdiğinde Türkçe, kaynaklı bir ilk yanıt sunabilir. Üyeler konuya kendi deneyimlerini, test sonuçlarını ve ek kaynakları ekleyebilir. [Kaynaklı yanıt örneği](https://forum.haking.tr/topic/39)
+Herkese açık konuları ziyaretçi olarak okuyabilirsin. Konu açmak, yanıt yazmak ve diğer üyelerle sohbet etmek için [hesap oluştur](https://forum.haking.tr/register).
 
-İlk teknik sorunu açıyorsan cihazını, kullandığın sürümü ve denediğin adımları yaz. [Teknik soru şablonu](https://forum.haking.tr/topic/49)
+## Teknik bir soruyu birlikte çöz
 
-## Bu depo
+1. **Sorunu tarif et.** Cihaz modelini, yazılım veya oyun sürümünü ve aldığın hata mesajını ekle.
+2. **Denediğin adımları yaz.** Böylece diğer üyeler aynı önerileri tekrarlamadan karşılaştırılabilir yanıtlar verebilir.
+3. **Sonucu konuya ekle.** Çalışan adımı ve hangi sürümde işe yaradığını belirt. Aynı sorunu arayan biri de sonuca ulaşabilsin.
 
-Bu depo, HaKING Forum’un NodeBB arayüzünde kullanılan tema ve marka dosyalarını içerir.
+Konu açarken izin verirsen **HaKING AI** kaynaklı bir ilk yanıt sunabilir. Örnekte, Windows güncellemesinin kurulmasıyla yeni Arama arayüzünün aşamalı olarak açılması arasındaki fark Microsoft’un sürüm notlarına dayanarak açıklanıyor. [Canlı yanıtı ve kaynağını incele](https://forum.haking.tr/topic/39)
 
-- [forum.css](forum.css) açık ve koyu tema stillerini içerir.
-- [forum.js](forum.js) tema seçicisi ve konu oluşturucudaki forum seçenekleri gibi arayüz davranışlarını içerir.
-- [brand/](brand/) HaKING Forum’un PNG logolarını içerir.
-- [Sürüm geçmişi](CHANGELOG.md) arayüzde yayımlanan değişiklikleri listeler.
+<details>
+<summary>Açık temada gerçek bir soru ve HaKING AI yanıtını göster</summary>
 
-Yayın sırasında arayüz dosyaları NodeBB uygulamasının varlıklarıyla eşitlenir ve uygulamanın derlemesine alınır.
+[![Windows Arama sorusu ve Microsoft kaynaklı HaKING AI yanıtı.](docs/kaynakli-yanit.jpg)](https://forum.haking.tr/topic/39)
 
-[Hakkımızda](https://forum.haking.tr/hakkinda) · [Topluluk kuralları](https://forum.haking.tr/topluluk-kurallari) · [Gizlilik](https://forum.haking.tr/gizlilik) · [Destek](mailto:forum@haking.tr)
+</details>
+
+## Depo yapısı
+
+Bu depo, canlı forumun NodeBB arayüzü için üretilen HaKING Forum dosyalarını içerir.
+
+| Yol | İçerik |
+| --- | --- |
+| [forum.css](forum.css) | Renk paletleri, açık ve koyu tema ile forum bileşenlerinin stilleri |
+| [forum.js](forum.js) | Tema tercihi, kurulum menüsü ve konu oluşturucudaki forum seçenekleri |
+| [brand/](brand/) | PNG marka varlıkları |
+| [docs/](docs/) | Canlı forumdan alınmış README ekran görüntüleri |
+| [CHANGELOG.md](CHANGELOG.md) · [VERSION](VERSION) | Bu deponun sürüm geçmişi ve güncel sürümü |
+
+Arayüz dosyaları yayın sırasında NodeBB uygulamasındaki varlıklarla eşitlenir ve NodeBB derlemesine alınır. Bu depoyu incelerken davranışın tamamını görmek için değişiklikleri NodeBB üzerinde deneyin.
+
+## Lisans ve marka
+
+Bu depodaki arayüz kaynak kodu [GNU General Public License v3.0](LICENSE) kapsamında yayımlanır. HaKING Forum adı, logoları ve ekran görüntüleri arayüz kodu lisansının kapsamı dışındadır. Bunların depoda bulunması, ayrı bir marka kullanım izni vermez.
+
+[Hakkımızda](https://forum.haking.tr/hakkinda) · [Topluluk kuralları](https://forum.haking.tr/topluluk-kurallari) · [Gizlilik](https://forum.haking.tr/gizlilik) · [Destek e-postası](mailto:forum@haking.tr)

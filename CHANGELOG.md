@@ -21,3 +21,5 @@
 # 0.7.0 — Gündem masası, site altbilgisi ve kaynaklı AI yedeği
 
 # 0.8.2 — GitHub tanıtımı ve canlı forum önizlemesi
+
+# 0.8.3 — GitHub proje tanıtımı, canlı ekran görüntüleri ve GPLv3
