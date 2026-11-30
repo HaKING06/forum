@@ -12,9 +12,13 @@ document.addEventListener('DOMContentLoaded', () => {
             if (composerData.tid || composerData.pid || postContainer.find('.forum-choice').length) return;
             const label = $('<label class="forum-choice"><input type="checkbox" checked> HaKING AI bu konuyu araştırıp kaynaklı bir yanıt yazabilir.</label>');
             postContainer.find('textarea.write').first().before(label);
+            if (window.ajaxify?.data?.forumDownloads) {
+                label.after($('<label class="forum-download-input">Kilitli indirme bağlantısı (isteğe bağlı)<input class="form-control" type="url" name="forumDownload" placeholder="https://…"></label>'));
+            }
         });
         hooks.on('filter:composer.submit', (payload) => {
             if (payload.action === 'topics.post') {
+                payload.composerData.forumDownload = payload.composerEl.find('[name=forumDownload]').val() || '';
                 payload.composerData.allowAI = payload.composerEl.find('.forum-choice input').is(':checked');
             }
             return payload;

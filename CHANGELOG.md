@@ -13,3 +13,5 @@
 # 0.5.1 — RSS bağlantıları kaldırıldı
 
 # 0.5.2 — Üye dizini ve profiller giriş yapanlara açıldı
+
+# 0.6.0 — Takip akışı, oyun kategorileri ve beğeniyle açılan bağlantılar
