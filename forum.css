@@ -67,3 +67,13 @@ a[component="siteTitle"] h1 { font-size:1rem !important; letter-spacing:-.035em;
 .forum-info li+li { margin-top:.55rem; }
 .forum-download { display:flex; flex-wrap:wrap; gap:.75rem; align-items:center; justify-content:space-between; padding:1rem; margin:1rem 0; border:1px solid var(--bs-border-color); border-radius:.8rem; background:var(--forum-surface); }
 .forum-download-input { display:block; margin:.5rem 0; font-size:.875rem; }
+.forum-footer { border-top:1px solid var(--bs-border-color); margin-top:2rem; padding:1.5rem 1rem 5rem; background:var(--forum-surface); }
+.forum-footer-grid { max-width:70rem; margin:auto; display:grid; grid-template-columns:2fr 1fr 1fr; gap:1.25rem; }
+.forum-footer nav { display:grid; gap:.35rem; align-content:start; }
+.forum-footer a { text-decoration:none; }
+.forum-footer a:hover { text-decoration:underline; }
+.forum-footer-brand { display:inline-flex; align-items:center; gap:.4rem; font-weight:750; color:var(--bs-body-color); }
+.forum-footer p { color:var(--forum-muted); margin:.5rem 0 0; }
+.forum-desk section { margin-top:1.5rem; }
+.forum-desk section > a { display:inline-block; margin:.25rem 1rem .25rem 0; }
+@media (max-width:575px) { .forum-footer-grid { grid-template-columns:1fr 1fr; } .forum-footer-grid > div { grid-column:1/-1; } }
