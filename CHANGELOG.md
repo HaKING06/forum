@@ -19,3 +19,5 @@
 # 0.6.1 — IndexNow doğrulaması ve yeni haberler
 
 # 0.7.0 — Gündem masası, site altbilgisi ve kaynaklı AI yedeği
+
+# 0.8.2 — GitHub tanıtımı ve canlı forum önizlemesi
