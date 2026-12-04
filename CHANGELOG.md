@@ -25,3 +25,5 @@
 # 0.8.3 — GitHub proje tanıtımı, canlı ekran görüntüleri ve GPLv3
 
 # 0.8.4 — Mobil profil fotoğrafı denetimi ve güncellenen forum arayüz varlıkları
+
+# 0.8.5 — Ana sayfa üyelik bağlantısı ve ilk katkı rehberi
