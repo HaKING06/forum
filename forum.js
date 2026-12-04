@@ -6,6 +6,18 @@ window.addEventListener('beforeinstallprompt', (event) => {
     installPrompt = event;
 });
 document.addEventListener('DOMContentLoaded', () => {
+    const toolsMenu = document.querySelector('.forum-tools');
+    if (toolsMenu) {
+        document.addEventListener('click', (event) => {
+            if (toolsMenu.open && !toolsMenu.contains(event.target)) toolsMenu.open = false;
+        });
+        document.addEventListener('keydown', (event) => {
+            if (event.key !== 'Escape' || !toolsMenu.open || event.defaultPrevented) return;
+            toolsMenu.open = false;
+            if (toolsMenu.contains(document.activeElement)) toolsMenu.querySelector('summary').focus();
+        });
+        window.addEventListener('action:ajaxify.start', () => { toolsMenu.open = false; });
+    }
     window.app?.require('hooks').then((hooks) => {
         if (!hooks) return;
         $(window).on('action:composer.loaded', (_, { postContainer, composerData }) => {

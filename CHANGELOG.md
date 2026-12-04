@@ -23,3 +23,5 @@
 # 0.8.2 — GitHub tanıtımı ve canlı forum önizlemesi
 
 # 0.8.3 — GitHub proje tanıtımı, canlı ekran görüntüleri ve GPLv3
+
+# 0.8.4 — Mobil profil fotoğrafı denetimi ve güncellenen forum arayüz varlıkları
