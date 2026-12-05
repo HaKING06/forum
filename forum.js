@@ -33,6 +33,8 @@ function formatPatchReport(form) {
         ['Yama', value('patch')],
         ['Yama sürümü', value('patchVersion')],
         ['Platform', form.dataset.platform],
+        ['Kopya türü', value('copyType')],
+        ['Yapı numarası', value('build')],
         ['İşletim sistemi / Proton', value('system')],
         ['Kurulum', value('install')],
         ['Sonuç', value('result')],
