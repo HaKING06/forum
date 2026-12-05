@@ -17,6 +17,8 @@
 | Bir araç, oyun veya iş akışı hakkında deneyimini paylaşmak istiyorsan | [Yazılım](https://forum.haking.tr/category/3), [Oyunlar](https://forum.haking.tr/category/5) ve [Tartışmalar](https://forum.haking.tr/category/2) |
 | Bir Türkçe yamanın kendi sürümünde çalışıp çalışmadığını merak ediyorsan | [Türkçe Yamalar](https://forum.haking.tr/category/6) · [Uyumluluk karnesi](https://forum.haking.tr/topic/36) |
 
+0.9.0 ile ana sayfadaki **Türkçe yama testi**, Steam, Steam Deck ve PC Game Pass için kontrol listesi ve rapor şablonu sunar.
+
 Herkese açık konuları ziyaretçi olarak okuyabilirsin. Konu açmak, yanıt yazmak ve diğer üyelerle sohbet etmek için [hesap oluştur](https://forum.haking.tr/register).
 
 ## Teknik bir soruyu birlikte çöz

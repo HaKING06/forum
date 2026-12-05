@@ -1,3 +1,7 @@
+# 0.10.0 — Kategori filtreli Gündem Masası ve Türkiye saatiyle yayın bilgisi
+
+# 0.9.0 — Türkçe yama uyumluluk testi ve ana sayfa kısayolu
+
 # 0.1.0 — İlk forum entegrasyonu
 
 # 0.2.0 — Northflank dağıtımı, Gemini entegrasyonu ve e-posta saklama
