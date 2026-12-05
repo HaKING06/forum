@@ -105,3 +105,9 @@ main:has(> .forum-footer) > #content { height:auto !important; flex:1 0 auto; }
 .forum-patch-form select, .forum-patch-form button, .forum-patch-link { min-height:44px; }
 .forum-patch-link { display:inline-flex; align-items:center; }
 .forum-patch-test :is(a, button, select, textarea):focus-visible { outline:2px solid var(--bs-link-color); outline-offset:2px; }
+.forum-report-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 15rem),1fr)); gap:.8rem; }
+.forum-report-fields label, .forum-patch-test fieldset label { min-width:0; }
+.forum-report-fields input, .forum-report-fields select, .forum-report-checks > :is(button, label), [data-patch-report] input[type="url"] { min-height:44px; }
+.forum-report-checks { display:flex; flex-wrap:wrap; gap:.5rem 1rem; }
+.forum-report-checks label { display:inline-flex; align-items:center; gap:.4rem; }
+.forum-report-checks .btn-outline-secondary { --bs-btn-color:var(--bs-body-color); --bs-btn-border-color:var(--forum-muted); --bs-btn-hover-bg:var(--bs-body-bg); --bs-btn-hover-color:var(--bs-body-color); --bs-btn-hover-border-color:var(--forum-muted); --bs-btn-active-bg:var(--forum-surface); --bs-btn-active-color:var(--bs-body-color); }
