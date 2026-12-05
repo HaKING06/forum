@@ -1,3 +1,5 @@
+# 0.12.0 — Aranabilir yama sonuçları ve CSV
+
 # 0.11.0 — Uyumluluk raporu formu ve forum yanıtına taslak aktarımı
 
 # 0.10.0 — Kategori filtreli Gündem Masası ve Türkiye saatiyle yayın bilgisi
