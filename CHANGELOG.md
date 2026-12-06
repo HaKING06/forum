@@ -1,3 +1,7 @@
+# 0.15.0 — Misafir deneyimi
+
+Ana sayfaya doğrudan arama ve kategori kısayolları eklendi.
+
 # 0.14.0 — Teknik destek ve kurucu e-postası
 
 Forumun ana akışı, misafir araması ve teknik soru formu güncellendi.
