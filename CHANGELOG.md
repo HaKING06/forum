@@ -1,3 +1,7 @@
+# 0.15.1 — Güvenlik güncellemesi
+
+Sunucu güvenlik sürümüyle eşitlendi.
+
 # 0.15.0 — Misafir deneyimi
 
 Ana sayfaya doğrudan arama ve kategori kısayolları eklendi.
