@@ -1,3 +1,7 @@
+# 0.16.0 — E-posta gönderim geçmişi
+
+Kurucu e-postası için tarih, alıcı ve mesaj arşivi.
+
 # 0.15.1 — Güvenlik güncellemesi
 
 Sunucu güvenlik sürümüyle eşitlendi.
