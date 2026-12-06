@@ -1,3 +1,7 @@
+# 0.16.1 — Bağlantı düzeltmesi
+
+Socket.IO bağlantısı ve yeniden bağlanma düzeltildi.
+
 # 0.16.0 — E-posta gönderim geçmişi
 
 Kurucu e-postası için tarih, alıcı ve mesaj arşivi.
