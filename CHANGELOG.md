@@ -1,3 +1,7 @@
+# 0.14.0 — Teknik destek ve kurucu e-postası
+
+Forumun ana akışı, misafir araması ve teknik soru formu güncellendi.
+
 # 0.13.0 — Topluluk yama testleri
 
 Raporlara kopya türü ve yapı numarası eklendi.
