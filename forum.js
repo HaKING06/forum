@@ -1,13 +1,25 @@
 'use strict';
 
+const witcherNewsTranslations = {
+    en: [
+        'The Witcher 4: Geralt returns in the trailer, and Lady Gaga plays Aurelia',
+        'CD PROJEKT RED premiered World on the Brink, a cinematic trailer for The Witcher 4, at The Game Awards 2026. The trailer centers on Ciri and shows Geralt returning to offer her guidance.\n\nLady Gaga plays Aurelia. Matthew Lewis and Travis Fimmel also joined the cast. The Witcher 4 won Most Anticipated Game at the ceremony.\n\nHow would you like Geralt to fit into Ciri’s story? Should he offer advice from time to time, or would you like to see the two take on a contract together?',
+    ],
+    pl: [
+        'Wiedźmin 4: Geralt wraca w zwiastunie, a Lady Gaga gra Aurelię',
+        'CD PROJEKT RED pokazało na gali The Game Awards 2026 filmowy zwiastun Wiedźmina 4 zatytułowany Świat na krawędzi. Materiał skupia się na Ciri. Pojawia się w nim również Geralt, który służy jej radą.\n\nLady Gaga wciela się w Aurelię. Do obsady dołączyli też Matthew Lewis i Travis Fimmel. Wiedźmin 4 zdobył na gali nagrodę dla najbardziej oczekiwanej gry.\n\nJaką rolę powinien odegrać Geralt w historii Ciri? Wolicie, żeby od czasu do czasu służył jej radą, czy chcielibyście, żeby wspólnie podjęli się zlecenia?',
+    ],
+};
+
 async function bindNewsTranslation() {
     const topic = document.querySelector('[component="topic"][data-cid="1"], [component="topic"][data-cid="5"]');
     const post = topic?.querySelector('[component="post"][data-index="0"]:not(.deleted) [component="post/content"]');
     const title = document.querySelector('[component="topic/title"]');
-    if (!post || !title || post.previousElementSibling?.matches('[data-news-translation]') || !window.Translator) return;
+    const published = topic?.dataset.tid === '121' ? witcherNewsTranslations : null;
+    if (!post || !title || post.previousElementSibling?.matches('[data-news-translation]') || (!published && !window.Translator)) return;
 
     const browserLanguage = navigator.language.toLowerCase().split('-')[0];
-    const languages = new Set(['en', 'pl', 'de', 'fr', 'es', 'ar', browserLanguage]);
+    const languages = new Set(window.Translator ? ['en', 'pl', 'de', 'fr', 'es', 'ar', browserLanguage] : Object.keys(published));
     languages.delete('tr');
     const controls = document.createElement('section');
     controls.dataset.newsTranslation = '';
@@ -30,8 +42,18 @@ async function bindNewsTranslation() {
     post.before(controls);
     let savedLanguage;
     try { savedLanguage = localStorage.getItem('haking-news-language'); } catch {}
-    select.value = languages.has(savedLanguage) || savedLanguage === 'tr' ? savedLanguage : browserLanguage;
+    const defaultLanguage = languages.has(browserLanguage) ? browserLanguage : 'tr';
+    select.value = languages.has(savedLanguage) || savedLanguage === 'tr' ? savedLanguage : defaultLanguage;
     let revision = 0;
+
+    function showTranslation(targetLanguage, translatedTitle, translatedBody, label) {
+        heading.textContent = translatedTitle;
+        body.textContent = translatedBody;
+        output.lang = targetLanguage;
+        output.dir = 'auto';
+        output.hidden = false;
+        status.textContent = label;
+    }
 
     async function translate() {
         const current = ++revision;
@@ -53,12 +75,7 @@ async function bindNewsTranslation() {
             const translatedTitle = await translator.translate(title.textContent.trim());
             const translatedBody = await translator.translate(post.innerText.trim());
             if (!controls.isConnected || revision !== current) return;
-            heading.textContent = translatedTitle;
-            body.textContent = translatedBody;
-            output.lang = targetLanguage;
-            output.dir = 'auto';
-            output.hidden = false;
-            status.textContent = 'Otomatik çeviri / Machine translation';
+            showTranslation(targetLanguage, translatedTitle, translatedBody, 'Otomatik çeviri / Machine translation');
         } catch {
             if (revision !== current) return;
             status.textContent = 'Çeviri açılamadı. / Translation unavailable.';
@@ -75,6 +92,11 @@ async function bindNewsTranslation() {
         status.textContent = '';
         const targetLanguage = select.value;
         if (!targetLanguage || targetLanguage === 'tr') return;
+        const translation = published && Object.hasOwn(published, targetLanguage) && published[targetLanguage];
+        if (translation) {
+            showTranslation(targetLanguage, ...translation, 'Yayımlanmış çeviri / Published translation');
+            return;
+        }
         try {
             const availability = await window.Translator.availability({ sourceLanguage: 'tr', targetLanguage });
             if (!controls.isConnected || revision !== current) return;

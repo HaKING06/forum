@@ -1,3 +1,7 @@
+# 0.17.1 — Yayımlanmış haber çevirileri
+
+Witcher 4 haberinin İngilizce ve Lehçe sürümleri dil paketi gerektirmeden açılır.
+
 # 0.17.0 — Haber çevirisi
 
 Tarayıcı diliyle seçilen cihaz içi haber çevirisi ve dil seçici.
