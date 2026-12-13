@@ -1,3 +1,7 @@
+# 0.17.0 — Haber çevirisi
+
+Tarayıcı diliyle seçilen cihaz içi haber çevirisi ve dil seçici.
+
 # 0.16.1 — Bağlantı düzeltmesi
 
 Socket.IO bağlantısı ve yeniden bağlanma düzeltildi.

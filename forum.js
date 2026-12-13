@@ -1,5 +1,104 @@
 'use strict';
 
+async function bindNewsTranslation() {
+    const topic = document.querySelector('[component="topic"][data-cid="1"], [component="topic"][data-cid="5"]');
+    const post = topic?.querySelector('[component="post"][data-index="0"]:not(.deleted) [component="post/content"]');
+    const title = document.querySelector('[component="topic/title"]');
+    if (!post || !title || post.previousElementSibling?.matches('[data-news-translation]') || !window.Translator) return;
+
+    const browserLanguage = navigator.language.toLowerCase().split('-')[0];
+    const languages = new Set(['en', 'pl', 'de', 'fr', 'es', 'ar', browserLanguage]);
+    languages.delete('tr');
+    const controls = document.createElement('section');
+    controls.dataset.newsTranslation = '';
+    controls.className = 'border rounded p-3 mb-3 text-break';
+    controls.innerHTML = '<label class="d-block mb-2">Haber dili / Article language<select class="form-select"><option value="tr">Türkçe</option></select></label><button class="btn btn-sm btn-outline-primary" type="button" hidden>Çevir / Translate</button><p class="small text-body-secondary mb-0" role="status"></p><div hidden></div>';
+    const select = controls.querySelector('select');
+    const button = controls.querySelector('button');
+    const status = controls.querySelector('[role="status"]');
+    const output = controls.lastElementChild;
+    const heading = document.createElement('h2');
+    heading.className = 'fs-5 mt-3';
+    const body = document.createElement('div');
+    body.style.whiteSpace = 'pre-wrap';
+    output.append(heading, body);
+
+    for (const language of languages) {
+        const names = new Intl.DisplayNames([language], { type: 'language' });
+        select.add(new Option(names.of(language), language));
+    }
+    post.before(controls);
+    let savedLanguage;
+    try { savedLanguage = localStorage.getItem('haking-news-language'); } catch {}
+    select.value = languages.has(savedLanguage) || savedLanguage === 'tr' ? savedLanguage : browserLanguage;
+    let revision = 0;
+
+    async function translate() {
+        const current = ++revision;
+        const targetLanguage = select.value;
+        const options = { sourceLanguage: 'tr', targetLanguage };
+        button.hidden = true;
+        status.textContent = 'Çevriliyor… / Translating…';
+        let translator;
+        try {
+            translator = await window.Translator.create({
+                ...options,
+                monitor(monitor) {
+                    monitor.addEventListener('downloadprogress', ({ loaded }) => {
+                        if (revision === current) status.textContent = 'Dil paketi / Language pack · ' + Math.round(loaded * 100) + '%';
+                    });
+                },
+            });
+            if (!controls.isConnected || revision !== current) return;
+            const translatedTitle = await translator.translate(title.textContent.trim());
+            const translatedBody = await translator.translate(post.innerText.trim());
+            if (!controls.isConnected || revision !== current) return;
+            heading.textContent = translatedTitle;
+            body.textContent = translatedBody;
+            output.lang = targetLanguage;
+            output.dir = 'auto';
+            output.hidden = false;
+            status.textContent = 'Otomatik çeviri / Machine translation';
+        } catch {
+            if (revision !== current) return;
+            status.textContent = 'Çeviri açılamadı. / Translation unavailable.';
+            button.hidden = false;
+        } finally {
+            translator?.destroy();
+        }
+    }
+
+    async function updateLanguage() {
+        const current = ++revision;
+        output.hidden = true;
+        button.hidden = true;
+        status.textContent = '';
+        const targetLanguage = select.value;
+        if (!targetLanguage || targetLanguage === 'tr') return;
+        try {
+            const availability = await window.Translator.availability({ sourceLanguage: 'tr', targetLanguage });
+            if (!controls.isConnected || revision !== current) return;
+            if (availability === 'available') {
+                await translate();
+            } else if (availability === 'downloadable' || availability === 'downloading') {
+                button.hidden = false;
+                status.textContent = 'İlk kullanımda dil paketi gerekir. / Download the language pack to begin.';
+            } else {
+                status.textContent = 'Bu dil cihazda desteklenmiyor. / This language is unavailable on this device.';
+            }
+        } catch {
+            if (revision === current) status.textContent = 'Çeviri açılamadı. / Translation unavailable.';
+        }
+    }
+
+    select.addEventListener('change', () => {
+        try { localStorage.setItem('haking-news-language', select.value); } catch {}
+        updateLanguage();
+    });
+    button.addEventListener('click', translate);
+    await updateLanguage();
+}
+
 let installPrompt;
 const patchDraftKey = 'haking:patch-report:36';
 
@@ -133,6 +232,7 @@ window.addEventListener('beforeinstallprompt', (event) => {
     installPrompt = event;
 });
 document.addEventListener('DOMContentLoaded', () => {
+    bindNewsTranslation();
     bindPatchReport();
     const toolsMenu = document.querySelector('.forum-tools');
     if (toolsMenu) {
@@ -149,6 +249,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.app?.require('hooks').then((hooks) => {
         if (!hooks) return;
         hooks.on('action:ajaxify.end', () => {
+            bindNewsTranslation();
             bindPatchReport();
             applyPatchReport();
         });
