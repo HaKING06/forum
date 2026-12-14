@@ -1,3 +1,7 @@
+# 0.17.2 — Planlı konu kontrol aralığı
+
+Planlı konular 15 dakikada bir kontrol edilir.
+
 # 0.17.1 — Yayımlanmış haber çevirileri
 
 Witcher 4 haberinin İngilizce ve Lehçe sürümleri dil paketi gerektirmeden açılır.
